@@ -1,17 +1,20 @@
-provider "aws" {
-  version = "~> 2.54"
-  region  = "us-east-1"
-  access_key = "AKIAIOSFODNN7EXAMPLE"
-  secret_key = "wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY"
-}
-
-provider "digitalocean" {}
-
+// my solution
 terraform {
-    required_version = "0.12.31"
+  required_providers {
+    aws = {
+      source  = "hashicorp/aws"
+      version = "~> 6.0.0"
+    }
+    digitalocean = {
+      source  = "digitalocean/digitalocean"
+      version = "2.55.0"
+    }
+  }
+  required_version = "1.13.3"
 }
 
+resource "aws_eip" "kplabs_app_ip" {}
 
-resource "aws_eip" "kplabs_app_ip" {
-  vpc      = true
+output "kplabs_app_ip" {
+  value = aws_eip.kplabs_app_ip.id
 }
