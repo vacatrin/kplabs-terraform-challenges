@@ -1,0 +1,5 @@
+http_ingress_dev = "443"
+api_ingress_dev = "8080"
+api_ingress_prod = "8443"
+ingress_cidr_ip = "172.31.0.0/16"
+egress_cidr_ip = "0.0.0.0/0"
